@@ -48,7 +48,7 @@ export const GoalsView: React.FC<GoalsViewProps> = ({
   const createSector = (index: number, score: number) => {
     const startDeg = index * segAngle - 90 + 2;
     const endDeg = (index + 1) * segAngle - 90 - 2;
-    const r = 34 + (score / 10) * (maxR - 34);
+    const r = score <= 0 ? 32 : 34 + (score / 10) * (maxR - 34);
     const s = (startDeg * Math.PI) / 180;
     const e = (endDeg * Math.PI) / 180;
     const x1 = cx + Math.cos(s) * r;
@@ -230,7 +230,7 @@ export const GoalsView: React.FC<GoalsViewProps> = ({
                   </div>
                   <input
                     type="range"
-                    min={1}
+                    min={0}
                     max={10}
                     value={dim.score}
                     onChange={(e) =>

@@ -14,7 +14,7 @@ import {
 import { INITIAL_PLANNER_STATE, getTodayISO } from '../data/initialData';
 import { parseNaturalEvent } from '../utils/parseNaturalEvent';
 
-const STORAGE_KEY = 'project_you_ultimate_planner_v10';
+const STORAGE_KEY = 'project_you_ultimate_planner_v11';
 
 declare global {
   interface Window {
@@ -300,7 +300,7 @@ export function usePlannerStore() {
     setState((s) => ({
       ...s,
       lifeWheel: s.lifeWheel.map((dim) =>
-        dim.id === id ? { ...dim, score: Math.max(1, Math.min(10, score)) } : dim
+        dim.id === id ? { ...dim, score: Math.max(0, Math.min(10, score)) } : dim
       ),
     }));
   }, []);
