@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #1a1228;
+    color: rgba(255, 255, 255, 0.94);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, var(--glass-opacity, 0.09));
+  backdrop-filter: blur(var(--glass-blur, 22px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 40px -10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-card-subtle {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  accent-color: var(--accent-secondary, #a78bfa);
+}
+
+.accent-pill {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-secondary, #a78bfa) 34%, transparent),
+    color-mix(in srgb, var(--accent-primary, #c4b5fd) 18%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--accent-primary, #c4b5fd) 48%, transparent);
+  box-shadow: 0 0 22px -6px var(--accent-glow, rgba(167, 139, 250, 0.45));
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-slow {
+  animation: floatOrb 16s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: floatOrb 20s ease-in-out infinite reverse;
+}
